@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#111111" name="theme-color"/>
+<title>Don'ts — ОРФЕЙ</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Unbounded:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="css/donts.css" rel="stylesheet"/>
+</head>
+<body class="page-donts">
+<a class="skip" href="#quiz">К тесту</a>
+
+<header class="donts-top">
+  <a class="donts-home" href="index.html">ОРФЕЙ</a>
+  <span class="donts-step" id="quizProgress">1 / 5</span>
+</header>
+
+<main id="quiz">
+  <h1 class="donts-headline">МОЖНО ИЛИ НЕТ?</h1>
+
+  <section class="donts-viewport" id="quizCard" aria-label="Пример размещения логотипа">
+    <div class="donts-stage" id="quizStage"></div>
+    <div class="choice-circle circle-yes" id="circleYes" aria-hidden="true"></div>
+    <div class="choice-circle circle-no" id="circleNo" aria-hidden="true"></div>
+
+    <div class="donts-hotspots" id="hotspots">
+      <button type="button" class="hotspot left" data-answer="yes" aria-label="Можно">
+        <span>МОЖНО</span>
+      </button>
+      <button type="button" class="hotspot right" data-answer="no" aria-label="Нельзя">
+        <span>НЕЛЬЗЯ</span>
+      </button>
+    </div>
+
+    <div class="donts-answer" id="quizFeedback" aria-hidden="true">
+      <div class="answer-content">
+        <h3 id="feedbackVerdict"></h3>
+        <p id="feedbackText"></p>
+        <div class="answer-actions">
+          <button type="button" class="btn-again" id="retryQuestion">Ещё раз</button>
+          <button type="button" class="btn-next" id="nextQuestion">Дальше</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="donts-result" id="quizResult" hidden>
+    <p class="result-meta" id="resultScoreLabel">0 / 5</p>
+    <h2 id="resultTitle">Готово.</h2>
+    <p id="resultText"></p>
+    <ol class="result-list" id="resultList"></ol>
+    <button type="button" class="btn-next" id="restartQuiz">Пройти ещё раз</button>
+  </section>
+</main>
+
+<footer class="site-end" id="siteEnd">
+  <div class="footer-contacts">
+    <div class="footer-col">
+      <a href="#">Сайт</a>
+    </div>
+    <nav class="footer-col footer-social" aria-label="Соцсети">
+      <a href="#">Telegram</a>
+      <a href="#">YouTube</a>
+      <a href="#">Instagram</a>
+    </nav>
+    <p class="footer-col footer-copy">© 2026 KoleSSSo</p>
+  </div>
+
+  <div class="footer-word-wrap" id="footerWordWrap" aria-label="orphey">
+    <canvas class="footer-paint" id="footerPaint" aria-hidden="true"></canvas>
+    <img class="footer-word-img" src="assets/logos/orpheus.svg" alt="orphey"/>
+  </div>
+</footer>
+
+<script src="js/donts.js"></script>
+<script src="js/footer-paint.js"></script>
+</body>
+</html>
