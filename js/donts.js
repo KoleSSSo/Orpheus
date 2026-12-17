@@ -396,7 +396,7 @@
     result.hidden = true;
     closeFeedback();
     resetCircles();
-    progress.textContent = `${index + 1} / ${questions.length}`;
+    if (progress) progress.textContent = `${index + 1} / ${questions.length}`;
     qnum.textContent = `вопрос №${index + 1}`;
     qnum.hidden = false;
     const frame = q.frame || 'dark';
@@ -546,7 +546,7 @@
     card.hidden = true;
     result.hidden = false;
     qnum.hidden = true;
-    progress.textContent = 'готово';
+    if (progress) progress.textContent = 'готово';
     resultScoreLabel.textContent = `${score} / ${questions.length}`;
 
     let headline = 'Неплохо.';

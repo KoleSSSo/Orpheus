@@ -58,5 +58,48 @@ nav.menu{right:24px;top:80px}
 .t-photo .mono{color:var(--lime)}
 @media(max-width:720px){.tiles .t-photo{min-height:200px}}
 
+/* 08 / Logo Don'ts — жёлтый баннер МОЖНО / НЕЛЬЗЯ */
+.page-home .t-donts{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
+  width:100%;
+  margin-top:12px;
+  min-height:clamp(150px,22vw,220px);
+  padding:18px 22px;
+  background:var(--yellow);
+  color:#111;
+  border:0;
+}
+.page-home .t-donts .mono{color:#111}
+.page-home .t-donts .donts-pair{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:clamp(12px,3vw,36px);
+  width:100%;
+  margin:auto 0;
+  font:800 clamp(28px,6.2vw,78px)/.95 var(--display);
+  letter-spacing:-.045em;
+}
+.page-home .t-donts .donts-pair > span{flex:0 0 auto}
+.page-home .t-donts .donts-slash{
+  display:block;
+  flex:1 1 auto;
+  height:clamp(4px,.55vw,7px);
+  min-width:40px;
+  margin:0 .1em;
+  background:#111;
+  transform:rotate(-11deg) translateY(.55em);
+  transform-origin:center;
+}
+.page-home .t-donts b{
+  align-self:flex-end;
+  font:500 15px var(--mono);
+  color:#111;
+}
+.page-home .t-donts:hover{filter:brightness(.96);transform:translateY(-3px)}
+
 
 

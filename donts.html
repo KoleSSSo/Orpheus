@@ -4,19 +4,47 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#111111" name="theme-color"/>
-<title>Do / Don't — ОРФЕЙ</title>
+<title>Logo Don'ts — ОРФЕЙ</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Unbounded:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="css/base.css" rel="stylesheet"/>
+<link href="css/captain.css" rel="stylesheet"/>
+<link href="css/pages.css" rel="stylesheet"/>
 <link href="css/donts.css" rel="stylesheet"/>
 </head>
-<body class="page-donts">
+<body class="subpage page-donts">
 <a class="skip" href="#quiz">К тесту</a>
 
-<header class="donts-top">
-  <a class="donts-home" href="index.html">ОРФЕЙ</a>
-  <span class="donts-step" id="quizProgress">1 / 5</span>
+<header class="site-header" id="top">
+  <a aria-label="Орфей — начало" class="site-brand" href="index.html">
+    <span data-asset="monogram"></span>ОРФЕЙ / K-POP
+  </a>
+  <span class="nav-title">08 / LOGO DON'TS</span>
+  <button aria-controls="menu" aria-expanded="false" class="outline" id="menuToggle">МЕНЮ <span>+</span></button>
 </header>
+<nav aria-label="Разделы брендбука" class="page-nav">
+  <a href="index.html">00 / Главная</a>
+  <a href="logo.html">01 / Логотип</a>
+  <a href="color.html">02 / Цвет</a>
+  <a href="typography.html">03 / Типографика</a>
+  <a href="type-tester.html">04 / Type Tester</a>
+  <a href="graphics.html">05 / Графика</a>
+  <a href="voice.html">06 / Tone of Voice</a>
+  <a href="photo.html">07 / Фотостиль</a>
+  <a aria-current="page" href="donts.html">08 / Logo Don'ts</a>
+</nav>
+<nav aria-label="Навигация" class="menu" hidden="" id="menu">
+  <a href="index.html">00 / Главная</a>
+  <a href="logo.html">01 / Логотип</a>
+  <a href="color.html">02 / Цвет</a>
+  <a href="typography.html">03 / Типографика</a>
+  <a href="type-tester.html">04 / Type Tester</a>
+  <a href="graphics.html">05 / Графика</a>
+  <a href="voice.html">06 / Tone of Voice</a>
+  <a href="photo.html">07 / Фотостиль</a>
+  <a aria-current="page" href="donts.html">08 / Logo Don'ts</a>
+</nav>
 
 <section class="rules" aria-label="Правила использования логотипа">
   <div class="rules-col rules-do">
@@ -105,6 +133,7 @@
 
 <main id="quiz" class="quiz">
   <div class="quiz-head">
+    <p class="quiz-progress mono" id="quizProgress">1 / 5</p>
     <h1 class="quiz-title">Тест по использованию логотипа</h1>
     <p class="quiz-qnum" id="quizQnum">вопрос №1</p>
   </div>
@@ -163,6 +192,8 @@
   </div>
 </footer>
 
+<script src="js/assets.js"></script>
+<script src="js/hero.js"></script>
 <script src="js/donts.js"></script>
 <script src="js/footer-paint.js"></script>
 </body>

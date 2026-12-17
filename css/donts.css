@@ -37,32 +37,21 @@ body{
 }
 .skip:focus{top:12px}
 
-.donts-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:16px;
-  width:100%;
-  padding:14px clamp(16px,4vw,40px);
-  font:500 12px/1.3 var(--mono);
-  border-bottom:1px solid #333;
-}
+/* --- правила: DO | DON'T (поверх captain.css .rules) --- */
 
-.donts-home{
-  color:inherit;
-  text-decoration:none;
-  letter-spacing:.08em;
-}
-.donts-home:hover{color:var(--lime)}
-.donts-step{color:var(--gray)}
-
-/* --- правила: DO | DON'T --- */
-
-.rules{
+.page-donts .rules{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:0;
+  margin:0;
+  padding:0;
+  border-top:0;
   border-bottom:1px solid #333;
+}
+.page-donts .rules p{
+  margin:0;
+  max-width:none;
+  font-size:inherit;
 }
 
 .rules-col{
@@ -184,6 +173,14 @@ body{
   padding:clamp(28px,5vw,56px) clamp(16px,4vw,40px) clamp(20px,3vw,36px);
 }
 
+.quiz-progress{
+  margin:0 0 12px;
+  text-align:center;
+  font:500 12px/1.3 var(--mono);
+  color:#111;
+  opacity:.7;
+}
+
 .quiz-title{
   margin:0;
   text-align:center;
@@ -249,7 +246,7 @@ body{
   pointer-events:none;
 }
 
-/* --- белый круг 30% --- */
+/* --- белый круг --- */
 
 .choice-circle{
   position:absolute;
@@ -309,12 +306,19 @@ body{
   pointer-events:none;
 }
 
-.hotspot{
+/* сброс base.css button — иначе зона ответа становится «квадратом» */
+.page-donts button.hotspot{
   appearance:none;
-  border:0;
-  background:transparent;
+  border:0 !important;
+  background:transparent !important;
   margin:0;
-  padding:0;
+  padding:0 !important;
+  min-height:0 !important;
+  border-radius:0;
+  display:block;
+  font:inherit;
+  line-height:normal;
+  text-align:inherit;
   cursor:pointer;
   position:absolute;
   top:0;
@@ -322,6 +326,13 @@ body{
   width:26%;
   pointer-events:auto;
   color:var(--light);
+  transition:none;
+}
+.page-donts button.hotspot:hover,
+.page-donts button.hotspot:focus-visible{
+  background:transparent !important;
+  color:var(--light);
+  border:0 !important;
 }
 
 .hotspot.left{left:0}
@@ -626,7 +637,7 @@ button:focus-visible{
 }
 
 @media(max-width:900px){
-  .rules{grid-template-columns:1fr}
+  .page-donts .rules{grid-template-columns:1fr;gap:0}
   .rules-do{border-right:0;border-bottom:1px solid #333}
   .donts-stage .mock-frame{
     padding:clamp(40px,8vw,72px) clamp(64px,14vw,120px);
