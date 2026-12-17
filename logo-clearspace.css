@@ -1,0 +1,214 @@
+/* Схемы охранного поля — только для страницы логотипа. */
+.page-logo .logo-clearspace {
+  padding-top: 30px;
+  margin-top: 44px;
+  border-top: 1px solid #555;
+}
+.page-logo .clearspace-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+.page-logo .clearspace-heading h3 {
+  font-size: clamp(24px, 3.2vw, 46px);
+  font-weight: 800;
+  color: var(--lime, #B6FF00);
+  overflow-wrap: anywhere;
+}
+.page-logo .clearspace-heading p {
+  max-width: 550px;
+  color: #c5c5c5;
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.55;
+}
+.page-logo .clearspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.page-logo .clearspace-card {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(16px, 2vw, 25px);
+  background: #191919;
+  color: #F2F1ED;
+  border: 1px solid #555;
+}
+.page-logo .clearspace-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font: 500 13px/1.35 var(--mono, monospace);
+}
+.page-logo .clearspace-caption h4 {
+  font: inherit;
+  margin: 0;
+}
+.page-logo .clearspace-formula {
+  color: var(--lime, #B6FF00);
+  white-space: nowrap;
+}
+.page-logo .clearspace-art {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: clamp(180px, 27vw, 360px);
+}
+.page-logo .clearspace-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+}
+.page-logo .clearspace-card:last-child .clearspace-art img {
+  max-width: 390px;
+}
+.page-logo .clearspace-card p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #c5c5c5;
+}
+.page-logo .clearspace-note {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #c5c5c5;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.page-logo .clearspace-key {
+  flex: 0 0 20px;
+  height: 20px;
+  border: 1px solid #B6FF00;
+  background: repeating-linear-gradient(45deg, transparent 0 5px, #B6FF0040 5px 6px);
+}
+@media (max-width: 700px) {
+  .page-logo .clearspace-heading, .page-logo .clearspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-logo .clearspace-heading { gap: 12px; }
+  .page-logo .clearspace-art { min-height: 0; }
+  .page-logo .clearspace-card { padding: 14px; }
+  .page-logo .clearspace-card:last-child .clearspace-art img { max-width: 320px; }
+}
+
+/* Минимальные размеры: фактическая ширина образцов в CSS-пикселях,
+   адаптивное уменьшение только при недостатке места на экране. */
+.page-logo .logo-minsize {
+  padding-top: 30px;
+  margin-top: 44px;
+  border-top: 1px solid #555;
+}
+.page-logo .minsize-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, .8fr);
+  gap: 12px;
+}
+.page-logo .minsize-card {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(16px, 2vw, 25px);
+  background: #191919;
+  color: #F2F1ED;
+  border: 1px solid #555;
+}
+.page-logo .minsize-caption {
+  font: 500 13px/1.35 var(--mono, monospace);
+}
+.page-logo .minsize-stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex: 1;
+  min-height: 200px;
+  padding: 18px 0 0;
+}
+.page-logo .minsize-full { width: 360px; }
+.page-logo .minsize-short { width: 160px; }
+.page-logo .minsize-mark { width: 48px; }
+.page-logo .minsize-sample {
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 12px;
+}
+.page-logo .minsize-logo {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+.page-logo .minsize-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+.page-logo .minsize-ruler {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  border-left: 1px solid #B6FF00;
+  border-right: 1px solid #B6FF00;
+}
+.page-logo .minsize-ruler::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0 auto;
+  height: 1px;
+  background: #B6FF00;
+}
+.page-logo .minsize-number {
+  color: var(--lime, #B6FF00);
+  font: 600 clamp(23px, 2.4vw, 36px)/1 var(--mono, monospace);
+  white-space: nowrap;
+}
+.page-logo .minsize-number small {
+  font-size: .48em;
+  font-weight: 500;
+}
+.page-logo .minsize-card p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #c5c5c5;
+}
+.page-logo .minsize-note {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c5c5c5;
+}
+@media (max-width: 850px) {
+  .page-logo .minsize-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-logo .minsize-card:first-child { grid-column: 1/-1; }
+  .page-logo .minsize-stage { min-height: 130px; }
+}
+@media (max-width: 440px) {
+  .page-logo .minsize-grid { grid-template-columns: minmax(0, 1fr); }
+  .page-logo .minsize-card:first-child { grid-column: auto; }
+  .page-logo .minsize-stage { min-height: 100px; padding-top: 10px; }
+}
+
+/* Второе значение — минимальная рекомендуемая ширина в печати. */
+.page-logo .minsize-print {
+  display: block;
+  color: #F2F1ED;
+  white-space: nowrap;
+  font: 500 18px/1.1 var(--mono, monospace);
+}
+.page-logo .minsize-print small {
+  font-size: .75em;
+  font-weight: 400;
+}
