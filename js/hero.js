@@ -8,6 +8,17 @@
  // Шапка: логотип большой вверху, при прокрутке уменьшается и встаёт в шапку
  const head=document.getElementById('top'),brand=head.querySelector('.header-logo'),RATIO=256/704,RANGE=280,intro=document.getElementById('hero');
  const lerp=(a,b,t)=>a+(b-a)*t,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ const slot=brand.querySelector('[data-asset]');
+ const pack=window.ORPHEUS_ASSETS||{};
+ const logoFull=pack.logo;
+ const logoBare=pack['logo-without-text'];
+ let bareMode=false;
+ function paintLogo(useBare){
+  const src=useBare&&logoBare?logoBare:logoFull;
+  if(!slot||!src)return;
+  slot.dataset.asset=useBare?'logo-without-text':'logo';
+  slot.innerHTML=`<svg viewBox="${src.viewBox}" aria-hidden="true">${src.body}</svg>`;
+ }
  function shrink(){
   const vw=innerWidth,mob=vw<=720,bar=mob?60:72;
   const w0=mob?Math.min(vw*.62,280):clamp(vw*.22,160,400),w1=mob?100:clamp(vw*.11,110,160);
@@ -15,11 +26,12 @@
   const start=intro.offsetHeight*.5,t=clamp((scrollY-start)/RANGE,0,1),e=1-Math.pow(1-t,3);
   brand.style.width=lerp(w0,w1,e)+'px';brand.style.top=lerp(c0,c1,e)+'px';
   head.classList.toggle('scrolled',t>=.9);
+  // в шапке — logo-without-text (без «K-POP DANCE STUDIO»)
+  const next=t>=.45;
+  if(next!==bareMode){bareMode=next;paintLogo(bareMode);}
  }
- addEventListener('scroll',shrink,{passive:true});addEventListener('resize',shrink);shrink();
- // Подстраховка: вставляем логотип из assets.js, если его место пустое
- const slot=document.querySelector('.header-logo [data-asset]'),logo=window.ORPHEUS_ASSETS?.logo;
- if(slot&&logo&&!slot.firstElementChild)slot.innerHTML=`<svg viewBox="${logo.viewBox}">${logo.body}</svg>`;
+ addEventListener('scroll',shrink,{passive:true});addEventListener('resize',shrink);
+ paintLogo(false);shrink();
  const hero=$('hero'),pause=$('videoPause'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const label=()=>pause.textContent=video.paused?'Воспроизвести':'Пауза';
  video.addEventListener('play',label);video.addEventListener('pause',label);
