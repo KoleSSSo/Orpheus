@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html lang="ru">
 <head>
@@ -13,11 +13,28 @@
 <a class="skip" href="#main">К содержанию</a>
 <header class="site-header" id="top"><a aria-label="Орфей — начало" class="site-brand" href="index.html"><span data-asset="monogram"></span>ОРФЕЙ / K-POP</a><span class="nav-title">05 / ГРАФИКА</span><button aria-controls="menu" aria-expanded="false" class="outline" id="menuToggle">МЕНЮ <span>+</span></button></header><nav aria-label="Разделы брендбука" class="page-nav"><a href="index.html">00 / Главная</a><a href="logo.html">01 / Логотип</a><a href="color.html">02 / Цвет</a><a href="typography.html">03 / Типографика</a><a href="type-tester.html">04 / Type Tester</a><a aria-current="page" href="graphics.html">05 / Графика</a><a href="voice.html">06 / Tone of Voice</a><a href="photo.html">07 / Фотостиль</a><a href="donts.html">08 / Logo Don'ts</a></nav>
 <nav aria-label="Навигация" class="menu" hidden="" id="menu"><a href="index.html">00 / Главная</a><a href="logo.html">01 / Логотип</a><a href="color.html">02 / Цвет</a><a href="typography.html">03 / Типографика</a><a href="type-tester.html">04 / Type Tester</a><a aria-current="page" href="graphics.html">05 / Графика</a><a href="voice.html">06 / Tone of Voice</a><a href="photo.html">07 / Фотостиль</a><a href="donts.html">08 / Logo Don'ts</a></nav>
-<main id="main"><section class="section" id="graphics"><div class="section-meta"><span>04 / ГРАФИКА</span></div><div class="intro-grid"><h2>BREAK THE<br/><em>PATTERN.</em></h2><p>Перетащи стикер из библиотеки на холст или нажми на него, чтобы добавить копию. Выбери объект, чтобы переместить, изменить размер или повернуть его.</p></div><div class="playground-wrap"><div class="graphic-controls" aria-label="Настройки выбранного объекта">
-    <span id="selectedGraphic" class="graphic-selected" aria-live="polite">ВЫБЕРИ ЭЛЕМЕНТ</span>
-    <div class="graphic-adjust"><label for="graphicScale">Размер</label><input id="graphicScale" type="range" min="25" max="160" step="1" value="100" disabled/><output id="graphicScaleValue" for="graphicScale">—</output></div>
-    <div class="graphic-adjust"><label for="graphicAngle">Поворот</label><input id="graphicAngle" type="range" min="-180" max="180" step="1" value="0" disabled/><output id="graphicAngleValue" for="graphicAngle">—</output></div>
-    <button id="removeGraphic" class="outline graphic-delete" type="button" disabled>Удалить ×</button>
-  </div><svg aria-label="Рабочая область для графики" id="playground" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg"><rect fill="#191919" height="620" width="1200"></rect><defs><pattern height="40" id="playGrid" patternUnits="userSpaceOnUse" width="40"><path d="M40 0H0V40" fill="none" stroke="#2b2b2b"></path></pattern></defs><rect fill="url(#playGrid)" height="620" width="1200"></rect><g id="graphicLayer"></g></svg></div><div class="action-row"><button class="primary" id="shuffleGraphics">ПЕРЕМЕШАТЬ ↗</button><button class="outline" id="resetGraphics">СБРОСИТЬ</button><button class="outline" id="downloadGraphics">СКАЧАТЬ SVG ↓</button></div><h3 class="graphic-library-title">Библиотека стикеров</h3><div class="graphic-library" id="graphicLibrary" aria-label="Добавить стикер"></div><p class="footnote">Графика усиливает ощущение движения, но не должна мешать чтению. Сетка здесь — интерфейс рабочей области, а не фирменный элемент.</p></section><nav aria-label="Соседние разделы" class="section-links"><a href="type-tester.html">← 03 / Типографика</a><a href="voice.html">05 / Tone of Voice ↗</a></nav></main><footer class="section site-footer"><span data-asset="monogram"></span><div><b>ОРФЕЙ / BRAND GUIDELINES</b></div><a class="button outline" href="index.html#index">ВСЕ РАЗДЕЛЫ ↗</a></footer><div aria-live="polite" id="toast" role="status"></div>
-<script src="js/assets.js"></script><script src="js/state.js"></script><script src="js/hero.js"></script><script src="js/captain.js"></script>
+<main id="main"><section class="section" id="graphics"><div class="section-meta"><span>05 / ГРАФИКА</span></div><div class="intro-grid"><h2>BREAK THE<br/><em>PATTERN.</em></h2><p>Перетащи стикер из нижней библиотеки на холст или нажми на него. Выбери объект и измени его размер и поворот с помощью рамки или панели управления.</p></div><div class="playground-wrap"><div class="gfx-toolbar" aria-label="Редактирование выбранного стикера">
+  <div class="gfx-selection">
+    <span class="gfx-status-label">ВЫБРАНО</span>
+    <strong id="gfxSelected" aria-live="polite">—</strong>
+  </div>
+  <div class="gfx-stepper" role="group" aria-label="Масштаб">
+    <button type="button" class="gfx-step" data-gfx-adjust="scale" data-delta="-10" aria-label="Уменьшить размер">−</button>
+    <div class="gfx-value">
+      <label for="gfxScale">МАСШТАБ</label>
+      <div><input id="gfxScale" type="number" min="25" max="160" step="1" value="100" inputmode="numeric" aria-label="Масштаб в процентах"/><span>%</span></div>
+    </div>
+    <button type="button" class="gfx-step" data-gfx-adjust="scale" data-delta="10" aria-label="Увеличить размер">+</button>
+  </div>
+  <div class="gfx-stepper" role="group" aria-label="Поворот">
+    <button type="button" class="gfx-step" data-gfx-adjust="angle" data-delta="-15" aria-label="Повернуть влево">↶</button>
+    <div class="gfx-value">
+      <label for="gfxAngle">ПОВОРОТ</label>
+      <div><input id="gfxAngle" type="number" min="-180" max="180" step="1" value="0" inputmode="numeric" aria-label="Угол поворота в градусах"/><span>°</span></div>
+    </div>
+    <button type="button" class="gfx-step" data-gfx-adjust="angle" data-delta="15" aria-label="Повернуть вправо">↷</button>
+  </div>
+  <button id="gfxRemove" type="button" class="gfx-remove" aria-label="Удалить выбранный стикер"><span aria-hidden="true">×</span> УДАЛИТЬ</button>
+</div><svg aria-label="Рабочая область для графики" id="playground" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg"><rect fill="#191919" height="620" width="1200"></rect><defs><pattern height="40" id="playGrid" patternUnits="userSpaceOnUse" width="40"><path d="M40 0H0V40" fill="none" stroke="#2b2b2b"></path></pattern></defs><rect fill="url(#playGrid)" height="620" width="1200"></rect><g id="graphicLayer"></g></svg></div><div class="action-row"><button class="primary" id="shuffleGraphics">ПЕРЕМЕШАТЬ ↗</button><button class="outline" id="resetGraphics">СБРОСИТЬ</button><button class="outline" id="downloadGraphics">СКАЧАТЬ SVG ↓</button></div><div class="gfx-library-heading"><h3 class="graphic-library-title">Библиотека стикеров</h3><span>ПЕРЕТАЩИ НА ХОЛСТ ↑</span></div><div class="graphic-library gfx-library" id="graphicLibrary" aria-label="Добавить стикер"></div><p class="footnote">Графика усиливает ощущение движения, но не должна мешать чтению. Сетка здесь — интерфейс рабочей области, а не фирменный элемент.</p></section><nav aria-label="Соседние разделы" class="section-links"><a href="type-tester.html">← 04 / Type Tester</a><a href="voice.html">06 / Tone of Voice ↗</a></nav></main><footer class="section site-footer"><span data-asset="monogram"></span><div><b>ОРФЕЙ / BRAND GUIDELINES</b></div><a class="button outline" href="index.html#index">ВСЕ РАЗДЕЛЫ ↗</a></footer><div aria-live="polite" id="toast" role="status"></div>
+<script src="js/assets.js"></script><script src="js/state.js"></script><script src="js/hero.js"></script><script src="js/graphics-editor.js"></script>
 </body></html>
