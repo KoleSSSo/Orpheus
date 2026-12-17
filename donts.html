@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#111111" name="theme-color"/>
-<title>Don'ts — ОРФЕЙ</title>
+<title>Do / Don't — ОРФЕЙ</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Unbounded:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
@@ -18,8 +18,96 @@
   <span class="donts-step" id="quizProgress">1 / 5</span>
 </header>
 
-<main id="quiz">
-  <h1 class="donts-headline">МОЖНО ИЛИ НЕТ?</h1>
+<section class="rules" aria-label="Правила использования логотипа">
+  <div class="rules-col rules-do">
+    <h2 class="rules-title">DO</h2>
+    <div class="rules-grid">
+      <figure class="rules-item">
+        <div class="rules-thumb rules-thumb-dark">
+          <img src="do/do_4.svg" alt="Полный логотип на тёмном фоне"/>
+        </div>
+        <details class="rules-note">
+          <summary>
+            <span>Контрастность логотипа</span>
+            <span class="rules-chevron" aria-hidden="true"></span>
+          </summary>
+          <p>Должна быть контрастность: на светлом фоне тёмные версии логотипа, на тёмном — светлые.</p>
+        </details>
+      </figure>
+      <figure class="rules-item">
+        <div class="rules-thumb rules-thumb-light">
+          <img src="do/do.svg" alt="Мини-версия логотипа на светлом фоне"/>
+        </div>
+        <details class="rules-note">
+          <summary>
+            <span>Размер логотипа</span>
+            <span class="rules-chevron" aria-hidden="true"></span>
+          </summary>
+          <p>Вокруг логотипа должно быть свободное простанство, однако логотип не должен быть слишком маленьким.</p>
+        </details>
+      </figure>
+      <figure class="rules-item">
+        <div class="rules-thumb rules-thumb-photo">
+          <img src="do/do_6.svg" alt="Размещение логотипа на фото"/>
+        </div>
+        <details class="rules-note">
+          <summary>
+            <span>Размещение на фото</span>
+            <span class="rules-chevron" aria-hidden="true"></span>
+          </summary>
+          <p>Размещать логотип можно только на свободном пространстве фотографии.</p>
+        </details>
+      </figure>
+    </div>
+  </div>
+  <div class="rules-col rules-dont">
+    <h2 class="rules-title">DON'T</h2>
+    <div class="rules-grid">
+      <figure class="rules-item">
+        <div class="rules-thumb rules-thumb-lime">
+          <img src="dont/dont_3.svg" alt="Отсутствие контраста"/>
+        </div>
+        <details class="rules-note">
+          <summary>
+            <span>Отсутствие контраста</span>
+            <span class="rules-chevron" aria-hidden="true"></span>
+          </summary>
+          <p>Логотип должен оставиться читабельным. Нельзя использовать схожие цвета для логотипа и фона.</p>
+        </details>
+      </figure>
+      <figure class="rules-item">
+        <div class="rules-thumb rules-thumb-light">
+          <img src="dont/dont_9.svg" alt="Не фирменные цвета"/>
+        </div>
+        <details class="rules-note">
+          <summary>
+            <span>Не фирменные цвета</span>
+            <span class="rules-chevron" aria-hidden="true"></span>
+          </summary>
+          <p>Нельзя использовать цвета не из брендбука.</p>
+        </details>
+      </figure>
+      <figure class="rules-item">
+        <div class="rules-thumb rules-thumb-photo">
+          <img src="dont/dont_4.svg" alt="Размещение на лицах"/>
+        </div>
+        <details class="rules-note">
+          <summary>
+            <span>Расположение на лицах</span>
+            <span class="rules-chevron" aria-hidden="true"></span>
+          </summary>
+          <p>Нельзя размещать знак на лицах и детализированных участках фото.</p>
+        </details>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<main id="quiz" class="quiz">
+  <div class="quiz-head">
+    <h1 class="quiz-title">Тест по использованию логотипа</h1>
+    <p class="quiz-qnum" id="quizQnum">вопрос №1</p>
+  </div>
 
   <section class="donts-viewport" id="quizCard" aria-label="Пример размещения логотипа">
     <div class="donts-stage" id="quizStage"></div>
@@ -28,10 +116,10 @@
 
     <div class="donts-hotspots" id="hotspots">
       <button type="button" class="hotspot left" data-answer="yes" aria-label="Можно">
-        <span>МОЖНО</span>
+        <span>Можно</span>
       </button>
       <button type="button" class="hotspot right" data-answer="no" aria-label="Нельзя">
-        <span>НЕЛЬЗЯ</span>
+        <span>Нельзя</span>
       </button>
     </div>
 
