@@ -9,6 +9,7 @@
 <link href="css/pages.css" rel="stylesheet"/>
 <link href="css/home.css" rel="stylesheet"/>
 <link href="css/footer.css" rel="stylesheet"/>
+<link href="css/home-grid.css" rel="stylesheet"/>
 </head>
 
 <body class="page-home">
@@ -16,6 +17,7 @@
 <a class="skip" href="#main">К содержанию</a>
 
 <header class="site-header" id="top">
+    <a aria-label="Орфей — начало" class="header-logo" href="index.html"><span data-asset="logo" role="img" aria-label="Орфей"></span></a>
     <button aria-controls="menu" aria-expanded="false" class="outline" id="menuToggle">
         МЕНЮ <span>+</span>
     </button>
@@ -25,11 +27,12 @@
     <a href="index.html">00 / Главная</a>
     <a href="logo.html">01 / Логотип</a>
     <a href="color.html">02 / Цвет</a>
-    <a href="type-tester.html">03 / Типографика</a>
-    <a href="graphics.html">04 / Графика</a>
-    <a href="voice.html">05 / Tone of Voice</a>
-    <a href="photo.html">06 / Фотостиль</a>
-    <a href="donts.html">07 / Logo Don'ts</a>
+    <a href="typography.html">03 / Типографика</a>
+    <a href="type-tester.html">04 / Type Tester</a>
+    <a href="graphics.html">05 / Графика</a>
+    <a href="voice.html">06 / Tone of Voice</a>
+    <a href="photo.html">07 / Фотостиль</a>
+    <a href="donts.html">08 / Logo Don'ts</a>
 </nav>
 
 <main id="main">
@@ -41,10 +44,6 @@
     </video>
 
     <div class="intro-shade"></div>
-
-    <h1 class="intro-logo" data-speed="0.25">
-        <span data-asset="logo" role="img" aria-label="Орфей"></span>
-    </h1>
 
     <p class="stairs stairs-right" data-speed="-0.18">
         <span>beyond the beat</span>
@@ -125,20 +124,20 @@
             </a>
 
             <a class="tile t-graphic" href="graphics.html">
-                <span class="mono">04 / GRAPHIC ELEMENTS</span>
+                <span class="mono">05 / GRAPHIC ELEMENTS</span>
                 <div data-asset="star"></div>
                 <div data-asset="bandage"></div>
                 <b>ГРАФИКА ↗</b>
             </a>
 
             <a class="tile t-voice" href="voice.html">
-                <span class="mono">05 / TONE OF VOICE</span>
+                <span class="mono">06 / TONE OF VOICE</span>
                 <strong>BEYOND THE BEAT.</strong>
                 <b>ГОЛОС ↗</b>
             </a>
 
             <a class="tile t-photo" href="photo.html">
-                <span class="mono">06 / PHOTO STYLE</span>
+                <span class="mono">07 / PHOTO STYLE</span>
                 <strong>CATCH THE MOMENT.</strong>
                 <b>ФОТОСТИЛЬ ↗</b>
             </a>
@@ -146,9 +145,13 @@
         </div>
 
         <a class="tile t-donts" href="donts.html">
-            <span class="mono">07 / LOGO DON'TS</span>
-            <strong>МОЖНО<br/>ИЛИ НЕТ?</strong>
-            <b>ТЕСТ ↗</b>
+            <span class="mono">08 / LOGO DON'TS</span>
+            <strong class="donts-pair">
+                <span>МОЖНО</span>
+                <i class="donts-slash" aria-hidden="true"></i>
+                <span>НЕЛЬЗЯ</span>
+            </strong>
+            <b>DON'TS ↗</b>
         </a>
 
     </section>
